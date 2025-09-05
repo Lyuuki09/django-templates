@@ -4,6 +4,7 @@ from .models import Especialidade, Medico
 from .forms import EspecialidadeForm, MedicoForm
 
 # Create your views here.
+# Desenvolvido por: Leandro
 
 def home(request):
     """Página inicial do sistema"""

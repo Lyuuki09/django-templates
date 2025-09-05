@@ -1,5 +1,7 @@
 # Sistema Hospitalar - Django Templates
 
+**Desenvolvido por: Leandro** 
+
 Este projeto implementa um sistema de gerenciamento hospitalar usando Django com templates, seguindo as melhores práticas de desenvolvimento web.
 
 ## Funcionalidades

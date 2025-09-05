@@ -1,6 +1,7 @@
 from django.db import models
 
 # Create your models here.
+# Desenvolvido por: Leandro
 
 class Especialidade(models.Model):
     nome = models.CharField(max_length=100, verbose_name="Nome da Especialidade")
