@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+
+{% block title %}Médicos - Sistema Hospitalar{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>
+        <i class="bi bi-person-badge"></i> Médicos
+    </h2>
+    <a href="{% url 'medico_create' %}" class="btn btn-success">
+        <i class="bi bi-plus-circle"></i> Novo Médico
+    </a>
+</div>
+
+{% if medicos %}
+    <div class="card">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Nome</th>
+                            <th>CRM</th>
+                            <th>E-mail</th>
+                            <th>Telefone</th>
+                            <th>Especialidade</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for medico in medicos %}
+                        <tr>
+                            <td>
+                                <strong>{{ medico.nome }}</strong>
+                            </td>
+                            <td>
+                                <span class="badge bg-info">{{ medico.crm }}</span>
+                            </td>
+                            <td>
+                                <a href="mailto:{{ medico.email }}" class="text-decoration-none">
+                                    {{ medico.email }}
+                                </a>
+                            </td>
+                            <td>
+                                <a href="tel:{{ medico.telefone }}" class="text-decoration-none">
+                                    {{ medico.telefone }}
+                                </a>
+                            </td>
+                            <td>
+                                <span class="badge bg-primary">{{ medico.especialidade.nome }}</span>
+                            </td>
+                            <td>
+                                {% if medico.ativo %}
+                                    <span class="badge bg-success">
+                                        <i class="bi bi-check-circle"></i> Ativo
+                                    </span>
+                                {% else %}
+                                    <span class="badge bg-secondary">
+                                        <i class="bi bi-x-circle"></i> Inativo
+                                    </span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <div class="btn-group" role="group">
+                                    <a href="#" class="btn btn-sm btn-outline-primary" title="Editar">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <a href="{% url 'medico_delete' medico.pk %}" 
+                                       class="btn btn-sm btn-outline-danger" 
+                                       title="Deletar"
+                                       onclick="return confirm('Tem certeza que deseja deletar este médico?')">
+                                        <i class="bi bi-trash"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+{% else %}
+    <div class="card">
+        <div class="card-body text-center py-5">
+            <i class="bi bi-person-badge display-1 text-muted mb-3"></i>
+            <h4 class="text-muted">Nenhum médico cadastrado</h4>
+            <p class="text-muted">Comece criando um novo médico no sistema.</p>
+            <a href="{% url 'medico_create' %}" class="btn btn-success">
+                <i class="bi bi-plus-circle"></i> Novo Médico
+            </a>
+        </div>
+    </div>
+{% endif %}
+
+<div class="mt-3">
+    <a href="{% url 'home' %}" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left"></i> Voltar ao Início
+    </a>
+</div>
+{% endblock %}
